@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelNest – Play original browser games</title>
+<meta name="description" content="PixelNest is a home for original browser games. Pick a game and play instantly, no download.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff7a3d'/><rect x='28' y='24' width='16' height='52' fill='%2314112b'/><rect x='44' y='24' width='28' height='16' fill='%2314112b'/><rect x='56' y='40' width='16' height='16' fill='%2314112b'/><rect x='44' y='52' width='16' height='12' fill='%2314112b'/></svg>">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14112b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14112b;--surface:#1f1a3f;--surface2:#2a2454;--line:#3a3270;--text:#f3f0ff;--muted:#a9a3d1;--accent:#ff7a3d;--accent2:#4dd8ff;--r:16px;
+--head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body);min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(20,17,43,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--head);letter-spacing:-.5px}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:4px}
+nav a{padding:8px 14px;border-radius:99px;color:var(--muted);font-weight:500}
+nav a:hover,nav a.on{background:var(--surface2);color:var(--text)}
+.search{margin-left:auto;position:relative;flex:0 1 320px}
+.search input{width:100%;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px 0 42px;font:inherit}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:14px;top:11px;width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
+main{flex:1;padding-bottom:56px}
+.hero{margin-top:28px;border-radius:24px;padding:44px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;position:relative;overflow:hidden;min-height:340px}
+.hero h1{font:800 clamp(34px,5vw,58px)/1.02 var(--head);letter-spacing:-1.5px;max-width:11ch}
+.hero p{margin:14px 0 24px;max-width:46ch;color:rgba(255,255,255,.88)}
+.hero .art{font-size:clamp(110px,18vw,210px);text-align:center;line-height:1;filter:drop-shadow(0 16px 30px rgba(0,0,0,.35));transform:rotate(-6deg)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1a0f08;font-weight:700;padding:13px 26px;border-radius:99px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#ff9060}
+.btn.alt{background:var(--surface2);color:var(--text)}
+.btn.alt:hover{background:var(--line)}
+section{margin-top:44px}
+h2{font:700 26px var(--head);letter-spacing:-.5px;margin-bottom:16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h2 a{font:500 14px var(--body);color:var(--accent2);letter-spacing:0}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 10px;text-align:center;font-weight:600;transition:border-color .15s,background .15s}
+.cat span{display:block;font-size:30px;line-height:1.3}
+.cat:hover{border-color:var(--accent);background:var(--surface2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{display:block;background:var(--surface);border-radius:var(--r);overflow:hidden;border:1px solid transparent;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:64px;position:relative}
+.thumb em{z-index:2;position:absolute;left:10px;top:10px;font:600 12px var(--body);font-style:normal;background:rgba(20,17,43,.75);padding:3px 10px;border-radius:99px}
+.card .info{padding:12px 14px 14px}
+.card h3{font:700 17px var(--head)}
+.card p{color:var(--muted);font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:32px;text-align:center;color:var(--muted)}
+/* game page */
+.crumbs{margin:22px 0 14px;color:var(--muted);font-size:14px}
+.crumbs a:hover{color:var(--text)}
+.player{background:#000;border-radius:20px;overflow:hidden;aspect-ratio:16/9;position:relative;border:1px solid var(--line);max-height:76vh;width:100%}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.rotate{display:none;position:absolute;inset:0;z-index:5;background:rgba(10,8,28,.96);flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.rotate svg{width:54px;height:54px;stroke:var(--accent2);fill:none;stroke-width:2;animation:rot 2.2s ease-in-out infinite}
+.rotate b{font:800 20px var(--head)}
+.rotate span{color:var(--muted);font-size:13px}
+@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){.player.need-land{min-height:260px}.player.need-land .rotate{display:flex}}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.start .big{font-size:84px;line-height:1}
+.start h1{font:800 clamp(26px,4vw,40px) var(--head);letter-spacing:-1px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;align-items:center}
+.tools .tag{background:var(--surface2);padding:6px 14px;border-radius:99px;font-size:14px;color:var(--muted)}
+.info2{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.box{background:var(--surface);border-radius:var(--r);padding:20px}
+.box h3{font:700 19px var(--head);margin-bottom:8px}
+.box p,.box li{color:var(--muted)}
+.box ul{padding-left:20px}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--text)}
+@media(max-width:820px){
+ .bar{flex-wrap:wrap;height:auto;padding:10px 0;gap:10px}
+ .search{order:3;flex:1 1 100%;margin:0}
+ nav{margin-left:auto}
+ .hero{grid-template-columns:1fr;padding:30px 24px}
+ .hero .art{order:-1;text-align:left;font-size:90px}
+ .info2{grid-template-columns:1fr}
+}
+@media(max-width:520px){nav a{padding:8px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.feat{grid-template-columns:1fr}.thumb{font-size:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#/" aria-label="PixelNest home">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ff7a3d"/><rect x="28" y="24" width="16" height="52" fill="#14112b"/><rect x="44" y="24" width="28" height="16" fill="#14112b"/><rect x="56" y="40" width="16" height="16" fill="#14112b"/><rect x="44" y="52" width="16" height="12" fill="#14112b"/></svg>
+   <span>Pixel<b>Nest</b></span>
+  </a>
+  <nav aria-label="Main"><a href="#/" data-nav="home">Home</a><a href="#/all" data-nav="all">All games</a><a href="#/about" data-nav="about">About</a></nav>
+  <form class="search" role="search" onsubmit="return false">
+   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off">
+  </form>
+ </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer>
+ <div class="wrap">
+  <div><b style="color:var(--text);font-family:var(--head)">PixelNest</b><br>Original browser games. Play instantly, no download.</div>
+  <div class="links"><a href="#/">Home</a><a href="#/all">All games</a><a href="#/about">About</a><a href="#/about">Contact</a></div>
+  <div>© <span id="yr"></span> PixelNest</div>
+ </div>
+</footer>
+
+<script>
+/* ============ EDIT THIS SECTION TO MANAGE YOUR GAMES ============
+   To add a game: put its .html file next to index.html, then add one entry below.
+   src       = path to the game's HTML file (e.g. my-game.html)
+   thumb     = image file name without extension (e.g. thumb-my-game -> thumb-my-game.jpg or .png). If the image is missing, the emoji + colors are used.
+   featured  = true to show in Featured. popular = true to show in Popular.
+   added     = YYYY-MM-DD, newest show first in Recently Added. */
+const GAMES = [
+ {slug:'hill-climb-racer', title:'Hill Climb Racer', landscape:true, cat:'Racing', emoji:'🚙', colors:['#ff7a3d','#c0392b'], added:'2026-11-09', featured:true, popular:true,
+  src:'hill-climb-racer.html', thumb:'thumb-hill-climb-racer',
+  desc:'Drive up endless random hills, collect coins and unlock new cars from India and around the world. How far can you go before you flip?',
+  how:['Hold the right side or press → / D to accelerate','Hold the left side or press ← / A to brake and tilt back','Collect coins and watch your fuel']},
+ {slug:'craze-complex', title:'Craze Complex', cat:'Adventure', emoji:'🏫', colors:['#4dd8ff','#2b5fd9'], added:'2026-11-28', featured:true, popular:true,
+  src:'craze-complex.html', thumb:'thumb-craze-complex',
+  desc:'Explore a full 3D school campus. Walk the grounds, find your way around and see what is hiding in every corner.',
+  how:['Use the left stick or W A S D to walk','Drag the screen or move the mouse to look around','Walk up to objects to interact']},
+ {slug:'forest-survival-3d', title:'Forest Survival 3D', cat:'Simulation', emoji:'🌲', colors:['#3ddc97','#146b4a'], added:'2026-11-08', featured:true, popular:true,
+  src:'forest-survival-3d.html', thumb:'thumb-forest-survival-3d',
+  desc:'You are alone in the forest with dark clouds rolling in. Gather what you need and survive the rain.',
+  how:['Use the joystick or W A S D to move','Drag to look around','Gather resources before the storm hits']},
+ {slug:'chaos', title:'Chaos', cat:'Action', emoji:'🥷', colors:['#2b5fd9','#0b1e5b'], added:'2026-12-02', featured:true, popular:true,
+  src:'project-chaos-3.html', thumb:'thumb-chaos',
+  desc:'A night-time action shooter. Clear the yard, defeat every enemy in each mission, collect coins and gems, and level up your fighter.',
+  how:['Tap FIRE to shoot your pistol','Tap JUMP to jump over crates and reach platforms','Tap PUNCH to fight enemies up close','Defeat all the enemies to finish the mission']}
+];
+const CATS = [['Action','⚔️'],['Adventure','🧭'],['Arcade','🕹️'],['Racing','🏎️'],['Simulation','🛠️'],['Puzzle','🧩'],['Strategy','♟️'],['Casual','🎈']];
+/* ================================================================= */
+
+const $ = s => document.querySelector(s), app = $('#app'), q = $('#q');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#yr').textContent = new Date().getFullYear();
+
+const bg = g => `background:linear-gradient(135deg,${g.colors[0]},${g.colors[1]})`;
+function card(g){
+  let inner = g.emoji;
+  if(g.thumb){
+    const hasExt = /\.(jpe?g|png|webp)$/i.test(g.thumb);
+    const first = hasExt ? g.thumb : g.thumb + '.jpg';
+    const second = hasExt ? '' : g.thumb + '.png';
+    inner += `<img src="${esc(first)}" data-alt="${esc(second)}" alt="${esc(g.title)}" loading="lazy" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.dataset.alt='';this.src=a}else{this.remove()}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+  }
+  return `<a class="card" href="#/game/${g.slug}"><div class="thumb" style="${bg(g)}">${inner}<em>${esc(g.cat)}</em></div>
+  <div class="info"><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></div></a>`;
+}
+const grid = (list, cls='') => list.length ? `<div class="grid ${cls}">${list.map(card).join('')}</div>`
+  : `<div class="empty">No games here yet. New ones are on the way.</div>`;
+const byNew = () => [...GAMES].sort((a,b) => b.added.localeCompare(a.added));
+
+function home(){
+  const hero = GAMES.find(g => g.featured) || GAMES[0];
+  const pop = GAMES.filter(g => g.popular);
+  return `
+  <div class="hero" style="${bg(hero)}">
+   <div><h1>Pick a game. Play now.</h1>
+   <p>Original browser games made by one developer. No downloads, no sign-ups. Open a game and you're playing.</p>
+   <a class="btn" href="#/game/${hero.slug}">Play ${esc(hero.title)}</a> <a class="btn alt" href="#/all">Browse all games</a></div>
+   <div class="art" aria-hidden="true">${hero.emoji}</div>
+  </div>
+  <section><h2>Featured games</h2>${grid(GAMES.filter(g => g.featured), 'feat')}</section>
+  <section><h2>Recently added <a href="#/all">See all</a></h2>${grid(byNew().slice(0,8))}</section>
+  <section><h2>Popular games</h2>${grid(pop.slice(0,8))}</section>
+  <section><h2>Categories</h2><div class="cats">${CATS.map(([c,e]) => `<a class="cat" href="#/cat/${c}"><span>${e}</span>${c}</a>`).join('')}</div></section>`;
+}
+function listPage(title, list, extra=''){
+  return `<section><div class="crumbs"><a href="#/">Home</a> / ${esc(title)}</div><h2>${esc(title)}</h2>${extra}${grid(list)}</section>`;
+}
+function gamePage(slug){
+  const g = GAMES.find(x => x.slug === slug);
+  if(!g) return listPage('Game not found', GAMES);
+  const rel = [...GAMES.filter(x => x !== g && x.cat === g.cat), ...GAMES.filter(x => x !== g && x.cat !== g.cat)].slice(0,4);
+  document.title = g.title + ' – PixelNest';
+  return `
+  <div class="crumbs"><a href="#/">Home</a> / <a href="#/cat/${g.cat}">${esc(g.cat)}</a> / ${esc(g.title)}</div>
+  <div class="player${g.landscape ? ' need-land' : ''}" id="player" style="${bg(g)}">
+   <div class="start" id="start"><div class="big" aria-hidden="true">${g.emoji}</div><h1>${esc(g.title)}</h1>
+   <button class="btn" id="play">▶ Play now</button></div>
+   ${g.landscape ? '<div class="rotate" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Rotate your device</b><span>Turn on auto-rotate and turn your phone sideways to play</span></div>' : ''}
+  </div>
+  <div class="tools"><button class="btn alt" id="fs">⛶ Fullscreen</button><span class="tag">${esc(g.cat)}</span><span class="tag">Plays in your browser</span></div>
+  <div class="info2">
+   <div class="box"><h3>About ${esc(g.title)}</h3><p>${esc(g.desc)}</p></div>
+   <div class="box"><h3>How to play</h3><ul>${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>
+  </div>
+  <section><h2>Related games</h2>${grid(rel)}</section>`;
+}
+function about(){
+  return `<section><div class="crumbs"><a href="#/">Home</a> / About</div><div class="box" style="max-width:720px"><h3>About PixelNest</h3>
+  <p>PixelNest is an independent home for original browser games. Every game here is built from scratch and plays right in your browser, on phone, tablet or computer.</p>
+  <p style="margin-top:10px">Got feedback or found a bug? Add your email address here in the About section of index.html.</p></div></section>`;
+}
+function bindGame(slug){
+  const g = GAMES.find(x => x.slug === slug); if(!g) return;
+  const player = $('#player');
+  $('#play').onclick = () => {
+    player.style.background = '#000';
+    player.classList.add('playing');
+    player.innerHTML = `<iframe src="${esc(g.src)}" title="${esc(g.title)}" allow="fullscreen; autoplay; accelerometer; gyroscope" allowfullscreen></iframe>`;
+  };
+  $('#fs').onclick = () => {
+    const el = player.querySelector('iframe') || player;
+    const r = (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+    if(g.landscape){
+      const lock = () => { try{ screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); }catch(e){} };
+      if(r && r.then) r.then(lock).catch(() => {}); else lock();
+    }
+  };
+}
+function route(){
+  const [, page, arg] = decodeURIComponent(location.hash || '#/').split('/');
+  document.title = 'PixelNest – Play original browser games';
+  let html, nav = 'home';
+  if(page === 'game'){ html = gamePage(arg); nav = ''; }
+  else if(page === 'cat'){ html = listPage(arg + ' games', GAMES.filter(g => g.cat === arg)); nav = 'all'; }
+  else if(page === 'all'){ html = listPage('All games', byNew(), `<div class="cats" style="margin-bottom:22px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${CATS.map(([c,e]) => `<a class="cat" style="padding:10px" href="#/cat/${c}">${e} ${c}</a>`).join('')}</div>`); nav = 'all'; }
+  else if(page === 'about'){ html = about(); nav = 'about'; }
+  else if(page === 'search'){ html = listPage('Results for “' + (arg||'') + '”', GAMES.filter(g => (g.title + g.cat + g.desc).toLowerCase().includes((arg||'').toLowerCase()))); nav = ''; }
+  else html = home();
+  app.innerHTML = html;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
+  if(page === 'game') bindGame(arg);
+  window.scrollTo(0,0);
+}
+q.addEventListener('input', () => {
+  const v = q.value.trim();
+  location.hash = v ? '#/search/' + encodeURIComponent(v) : '#/';
+});
+addEventListener('hashchange', route);
+route();
+
+// --- PWA: service worker + install button (always visible) ---
+if('serviceWorker' in navigator){ addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
+let deferredInstall = null;
+const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+addEventListener('appinstalled', () => { const b = document.getElementById('installBtn'); if(b) b.remove(); });
+
+async function installHelp(){
+  let box = document.getElementById('installBox');
+  if(box){ box.remove(); return; }
+  box = document.createElement('div'); box.id = 'installBox';
+  box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:70px;z-index:60;background:#1f1b45;color:#fff;border:1px solid #3a3470;border-radius:16px;padding:16px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);max-width:420px;margin-left:auto';
+  box.innerHTML = '<b>Install check…</b>';
+  document.body.appendChild(box);
+  const chk = async u => { try{ const r = await fetch(u, {cache:'no-store'}); return r.ok; }catch(e){ return false; } };
+  const files = ['manifest.json','sw.js','icon-192.png','icon-512.png','icon-maskable-512.png'];
+  const res = await Promise.all(files.map(chk));
+  let swOk = false;
+  try{ const reg = await navigator.serviceWorker.getRegistration(); swOk = !!(reg && (reg.active || reg.installing || reg.waiting)); }catch(e){}
+  const row = (ok, t) => '<div>' + (ok ? '✅ ' : '❌ ') + t + '</div>';
+  box.innerHTML = '<b>Install check</b>' + files.map((f,k) => row(res[k], f)).join('') + row(swOk, 'service worker running') +
+    '<div style="margin-top:10px;color:#b9b4e0">Agar sab ✅ hai: Chrome menu (⋮) → <b>Add to Home screen</b> / <b>Install app</b>. Agar kuch ❌ hai, wo file GitHub par sahi naam se upload nahi hui.</div>' +
+    '<button id="closeBox" style="margin-top:10px;background:#ff7a3d;color:#14112b;border:0;border-radius:10px;padding:8px 14px;font-weight:700">Close</button>';
+  document.getElementById('closeBox').onclick = () => box.remove();
+}
+
+if(!isStandalone){
+  addEventListener('DOMContentLoaded', () => {
+    const b = document.createElement('button');
+    b.id = 'installBtn'; b.textContent = '⬇ Install app';
+    b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:50;background:#ff7a3d;color:#14112b;border:0;border-radius:999px;padding:12px 18px;font:700 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer';
+    b.onclick = async () => {
+      if(deferredInstall){ deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall = null; }
+      else installHelp();
+    };
+    document.body.appendChild(b);
+    const sync = () => { b.style.display = (location.hash || '').startsWith('#/game') ? 'none' : 'block'; };
+    sync(); addEventListener('hashchange', sync);
+  });
+}
+</script>
+</body>
+</html>
