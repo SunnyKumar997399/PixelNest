@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in user can read and write ONLY their own profile document.
+    match /profiles/{uid} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == uid
+                         && request.resource.size() < 900000;   // blocks oversized writes (avatars/banners are ~100 KB)
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
